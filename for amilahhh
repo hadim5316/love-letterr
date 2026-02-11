@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>For Amilah 💗</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Georgia', serif;
+      background: linear-gradient(120deg, #ffd6e8, #ffeef6);
+      overflow-x: hidden;
+      text-align: center;
+    }
+
+    .page {
+      display: none;
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+
+    .active {
+      display: block;
+    }
+
+    h1 {
+      color: #b30059;
+    }
+
+    input {
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      text-align: center;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 20px;
+      background: #ff5fa2;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #ff2f8e;
+    }
+
+    .images {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 25px;
+    }
+
+    .images img {
+      width: 160px;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .letter {
+      max-width: 700px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      line-height: 1.7;
+      color: #333;
+      font-size: 18px;
+    }
+
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 20px;
+      animation: float 6s linear infinite;
+      color: #ff5fa2;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- PASSCODE PAGE -->
+<div id="lock" class="page active">
+  <h1>Hey Amilah 💕</h1>
+  <p>Enter the passcode to unlock something special</p>
+
+  <input type="password" id="code" placeholder="••••••">
+  <br>
+  <button onclick="unlock()">Unlock 💗</button>
+
+  <div class="images">
+    <!-- PASSCODE PAGE IMAGES -->
+    <img src="image1.jpg">
+    <img src="image2.jpg">
+    <img src="image3.jpg">
+    <img src="image4.jpg">
+  </div>
+</div>
+
+<!-- LETTER PAGE -->
+<div id="letter" class="page">
+  <h1>For My Baby 💖</h1>
+
+  <div class="letter">
+    <p>
+      Baby… I don’t even know where to start because there are genuinely no words
+      that fully explain how much you mean to me.
+    </p>
+
+    <p>
+      You’re my baby girl, my gorgeous princess, my queen, my nonni, my darling,
+      my wifey, my everything. Every single day you make my life brighter just by
+      existing.
+    </p>
+
+    <p>
+      I love the way you smile, the way you laugh, the way you care, and the way
+      you make me feel like the luckiest person alive.
+    </p>
+
+    <p>
+      No matter what happens, no matter where life takes us, just know I’m always
+      here for you. Always choosing you. Always loving you.
+    </p>
+
+    <p>
+      Forever yours 🤍
+    </p>
+  </div>
+
+  <div class="images">
+    <!-- LETTER PAGE IMAGES -->
+    <img src="image5.jpg">
+    <img src="image6.jpg">
+    <img src="image7.jpg">
+    <img src="image8.jpg">
+  </div>
+</div>
+
+<!-- OPTIONAL MUSIC -->
+<audio autoplay loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  function unlock() {
+    const input = document.getElementById("code").value;
+    if (input === "120825") {
+      document.getElementById("lock").classList.remove("active");
+      document.getElementById("letter").classList.add("active");
+    } else {
+      alert("Wrong passcode 😭 try again baby");
+    }
+  }
+
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💗";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 7000);
+  }
+
+  setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
